@@ -40,7 +40,7 @@ export default function MoreTab() {
       { label: 'Rate your installation', icon: MessageSquareHeart, tone: 'orange', path: '/feedback' },
       { label: 'Notifications', icon: Bell, tone: 'gray', path: '/notifications' },
       { label: 'Privacy requests', icon: UserX, tone: 'purple', path: '/privacy', subtitle: 'Request a data copy or deletion' },
-      { label: 'SolarOS support', icon: LifeBuoy, tone: 'blue', path: '/support' },
+      { label: 'Solarix support', icon: LifeBuoy, tone: 'blue', path: '/support' },
       { label: 'Help & workflows', icon: CircleHelp, tone: 'accent', path: '/help' },
       { label: 'Loan EMI calculator', icon: Calculator, tone: 'orange', path: '/emi' },
     ] },
@@ -97,10 +97,10 @@ export default function MoreTab() {
       can('settings.view') && { label: 'Company settings', icon: Settings, tone: 'gray', path: '/settings' },
       can('customers.delete') && { label: 'Recycle bin', icon: Trash2, tone: 'red', path: '/recycle-bin' },
       can('customers.delete') && { label: 'Privacy requests', icon: UserX, tone: 'purple', path: '/privacy' },
-      user?.role === 'ADMIN' && { label: 'SolarOS plan & billing', icon: CreditCard, tone: 'green', path: '/billing' },
+      user?.role === 'ADMIN' && { label: 'Solarix plan & billing', icon: CreditCard, tone: 'green', path: '/billing' },
     ] },
     { title: 'Support', items: [
-      { label: 'SolarOS support', icon: LifeBuoy, tone: 'blue', path: '/support', subtitle: 'Open and track a support ticket' },
+      { label: 'Solarix support', icon: LifeBuoy, tone: 'blue', path: '/support', subtitle: 'Open and track a support ticket' },
       { label: 'Help & workflows', icon: CircleHelp, tone: 'accent', path: '/help' },
     ] },
   ];
@@ -111,7 +111,7 @@ export default function MoreTab() {
         <Avatar name={customer?.name || user?.username || ''} size={56} />
         <View style={{ flex: 1 }}>
           <T variant="title3" numberOfLines={1}>{customer?.name || user?.username}</T>
-          <T variant="footnote" color="secondary" numberOfLines={1}>{tenant?.name || 'SolarOS platform'} · Account, password, devices</T>
+          <T variant="footnote" color="secondary" numberOfLines={1}>{tenant?.name || 'Solarix platform'} · Account, password, devices</T>
         </View>
       </Tap>
 
@@ -140,7 +140,7 @@ export default function MoreTab() {
           </Section>
         );
       })}
-      <T variant="footnote" color="secondary" align="center">SolarOS · {tenant?.slug || 'platform'}</T>
+      <T variant="footnote" color="secondary" align="center">Solarix · {tenant?.slug || 'platform'}</T>
     </Screen>
   );
 }

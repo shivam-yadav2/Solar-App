@@ -1,11 +1,11 @@
-# SolarOS — Engineering Context / Handoff
+# Solarix — Engineering Context / Handoff
 
 Written for whoever (human or AI) picks this up next. Covers **both** repos:
 
 ```
 c:\tmp\
 ├── SAAS-Solar\        # web app + backend  (React 19 + Vite + Express + MySQL)
-└── SolarOS-Mobile\    # this repo — React Native (Expo) client, same backend
+└── Solarix-Mobile\    # this repo — React Native (Expo) client, same backend
 ```
 
 Everything here was verified against the code, not recalled. Where something
@@ -15,7 +15,7 @@ is unverified or incomplete it says so.
 
 ## 1. The product
 
-**SolarOS** — a multi-tenant SaaS ERP for Solar EPC (Engineering, Procurement,
+**Solarix** — a multi-tenant SaaS ERP for Solar EPC (Engineering, Procurement,
 Construction) companies in India. Three account types:
 
 | Role | Scope |
@@ -194,10 +194,10 @@ for iOS/legacy surfaces, transparent safe-zone
 `brand-adaptive-foreground-v3.png` for Android adaptive masks, plus a matching
 monochrome layer. The native Expo splash is background-only to avoid Android
 system cropping, then hands off to a clean custom boot screen. It uses the
-transparent mark, SolarOS wordmark, and a
+transparent mark, Solarix wordmark, and a
 short product tagline (no image card or cropped plinth). Login uses the
 lightweight v3 launcher tile and wordmark; authenticated screens retain the
-SolarOS wordmark at top-left.
+Solarix wordmark at top-left.
 The dark status bar remains globally configured.
 
 **Keyboard handling:** `react-native-keyboard-controller` 1.21.9 is mounted via

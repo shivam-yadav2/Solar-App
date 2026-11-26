@@ -25,7 +25,7 @@ export default function ProfitScreen() {
   }, [query.data, text, sort]);
   const summary = query.data?.summary || {};
   const exportData = async () => {
-    try { await shareCsv('SolarOS_Customer_Profitability', rows.flatMap((customer) => (customer.projects?.length ? customer.projects : [{}]).map((project: any) => ({ Customer: customer.customerName, CustomerID: customer.customerCustomId, Project: project.projectName || '', Contract: project.contractValue ?? customer.contractValue, SiteCost: project.totalSiteCost ?? customer.totalSiteCost, Profit: project.actualProfit ?? customer.actualProfit, MarginPercent: project.margin ?? customer.margin })))); } catch (e: any) { toast(e.message || 'Export failed', 'error'); }
+    try { await shareCsv('Solarix_Customer_Profitability', rows.flatMap((customer) => (customer.projects?.length ? customer.projects : [{}]).map((project: any) => ({ Customer: customer.customerName, CustomerID: customer.customerCustomId, Project: project.projectName || '', Contract: project.contractValue ?? customer.contractValue, SiteCost: project.totalSiteCost ?? customer.totalSiteCost, Profit: project.actualProfit ?? customer.actualProfit, MarginPercent: project.margin ?? customer.margin })))); } catch (e: any) { toast(e.message || 'Export failed', 'error'); }
   };
   return <>
     <ListScreen<any>

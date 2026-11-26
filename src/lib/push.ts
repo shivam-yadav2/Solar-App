@@ -36,7 +36,7 @@ export async function registerForPush(save: (token: string, info: { platform: st
     if (Platform.OS === 'android') {
       // Android 13+ only shows the permission prompt once a channel exists.
       await Notifications.setNotificationChannelAsync('default', {
-        name: 'SolarOS',
+        name: 'Solarix',
         importance: Notifications.AndroidImportance.HIGH,
         vibrationPattern: [0, 250, 250, 250],
       });

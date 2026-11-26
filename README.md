@@ -1,6 +1,6 @@
-# SolarOS Mobile
+# Solarix Mobile
 
-React Native (Expo) client for the **SolarOS** multi-tenant Solar EPC ERP.
+React Native (Expo) client for the **Solarix** multi-tenant Solar EPC ERP.
 Talks to the same Express + MySQL backend as the web app in `../SAAS-Solar`.
 
 ---

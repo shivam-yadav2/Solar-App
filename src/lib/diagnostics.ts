@@ -7,7 +7,7 @@ import { store } from './storage';
 import { uploadWithProgress } from './transfers';
 import { queuedDprCount } from './offlineDpr';
 
-const KEY = 'solaros:diagnostics:events';
+const KEY = 'solarix:diagnostics:events';
 const LIMIT = 30;
 
 export interface ClientEvent {
@@ -42,7 +42,7 @@ export async function clearClientEvents(): Promise<void> { await store.del(KEY);
 export async function buildSupportBundle(pendingSync: number): Promise<string> {
   const events = await getClientEvents();
   return JSON.stringify({
-    product: 'SolarOS', version: APP_VERSION,
+    product: 'Solarix', version: APP_VERSION,
     build: Constants.expoConfig?.ios?.buildNumber || Constants.expoConfig?.android?.versionCode || 'development',
     platform: Platform.OS,
     apiHost: (() => { try { return new URL(getApiBase()).host; } catch { return 'invalid'; } })(),

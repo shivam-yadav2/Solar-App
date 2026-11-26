@@ -10,7 +10,7 @@ someone who wasn't there for a given deploy can still execute or reverse it.
      against a throwaway MySQL service, `npm run smoke` (RBAC/API contract
      regression), `npm run release:check` (dev-mode preflight), and a
      production `npm run build`.
-   - `SolarOS-Mobile/.github/workflows/ci.yml` — `npm run check` (typecheck,
+   - `Solarix-Mobile/.github/workflows/ci.yml` — `npm run check` (typecheck,
      route integrity, golden financial calculations) and an Android export.
 2. If this deploy includes a new `server/db/migrations/*.sql` file, read it.
    Migrations are additive-only by convention (see Rollback below) — a
@@ -39,7 +39,7 @@ someone who wasn't there for a given deploy can still execute or reverse it.
    as a long-running process (or `MONITOR_ONCE=1 npm run monitor -- <url>`
    on a schedule from cron/an uptime tool). See Monitoring below.
 
-## Mobile deploy (`SolarOS-Mobile`)
+## Mobile deploy (`Solarix-Mobile`)
 
 Everything up to signing is scripted; signing and store submission are not,
 because they need Apple/Google/EAS credentials that don't live in this repo.

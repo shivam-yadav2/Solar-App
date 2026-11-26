@@ -13,8 +13,8 @@ import { store } from './storage';
  * over the web app's localStorage.
  */
 
-const TOKEN_KEY = 'solaros_token';
-const TENANT_KEY = 'solaros_active_tenant_id';
+const TOKEN_KEY = 'solarix_token';
+const TENANT_KEY = 'solarix_active_tenant_id';
 
 let cachedToken: string | null = null;
 let cachedTenantId: string | null = null;

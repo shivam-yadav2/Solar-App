@@ -19,7 +19,7 @@ export default function AuditLogsScreen() {
   const [q, setQ] = useState('');
   const [severity, setSeverity] = useState('all');
   const [selected, setSelected] = useState<ActivityLog | null>(null);
-  const exportLog = async () => { try { const headers = authHeaders(); await shareDownload(`${getApiBase()}/activity-logs/export${qs({ q, severity: severity === 'all' ? '' : severity })}`, 'SolarOS-activity-log.csv', 'text/csv', headers.Authorization ? { Authorization: headers.Authorization } : undefined); } catch (e: any) { Alert.alert('Export failed', e.message); } };
+  const exportLog = async () => { try { const headers = authHeaders(); await shareDownload(`${getApiBase()}/activity-logs/export${qs({ q, severity: severity === 'all' ? '' : severity })}`, 'Solarix-activity-log.csv', 'text/csv', headers.Authorization ? { Authorization: headers.Authorization } : undefined); } catch (e: any) { Alert.alert('Export failed', e.message); } };
   const list = usePaged<ActivityLog>(['audit', q, severity], async (page, limit) => {
     const result = await api.getActivityLogs({ q, severity: severity === 'all' ? '' : severity, page: String(page), limit: String(limit) });
     return toPage(result.logs, result, page);

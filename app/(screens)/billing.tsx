@@ -32,12 +32,12 @@ export default function BillingScreen() {
   const invoices = state.data?.publicInvoices?.length ? state.data.publicInvoices : (core.invoices || []);
   const meters = core.meters || [];
   const storage = state.data?.storage;
-  return <Screen title="Plan & billing" subtitle="Subscription, usage limits and SolarOS invoices" back refreshing={state.isRefreshing} onRefresh={state.refresh}>
+  return <Screen title="Plan & billing" subtitle="Subscription, usage limits and Solarix invoices" back refreshing={state.isRefreshing} onRefresh={state.refresh}>
     {state.isLoading ? <Spinner /> : state.error ? <ErrorState message={state.error} onRetry={state.reload} /> : <>
       {sub ? <>
         <Card style={{ gap: 12 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <View style={{ flex: 1 }}><T variant="title3">{sub.planTier || sub.planName || 'SolarOS plan'}</T><T variant="footnote" color="secondary">{formatINR(sub.unitAmount ?? sub.pricePerMonth)} per {sub.billingInterval || sub.billingCycle || 'month'}</T></View>
+            <View style={{ flex: 1 }}><T variant="title3">{sub.planTier || sub.planName || 'Solarix plan'}</T><T variant="footnote" color="secondary">{formatINR(sub.unitAmount ?? sub.pricePerMonth)} per {sub.billingInterval || sub.billingCycle || 'month'}</T></View>
             <Badge text={sub.status || 'active'} />
           </View>
         </Card>
@@ -52,10 +52,10 @@ export default function BillingScreen() {
         </Card>
       </> : null}
       {meters.length ? <Section header="Usage limits">{meters.map((item: any) => <View key={item.id || item.metricKey} style={{ padding: 16, gap: 7 }}><View style={{ flexDirection: 'row' }}><T variant="body" style={{ flex: 1 }}>{String(item.metricKey).replaceAll('_', ' ')}</T><T variant="body" num weight="600">{item.currentValue} / {item.maxLimit}</T></View><View style={{ height: 7, borderRadius: 4, backgroundColor: p.fill, overflow: 'hidden' }}><View style={{ height: 7, backgroundColor: item.currentValue >= item.maxLimit ? p.red : p.accent, width: `${Math.min(100, item.maxLimit ? item.currentValue / item.maxLimit * 100 : 0)}%` }} /></View></View>)}</Section> : null}
-      <Section header="SolarOS invoices">
+      <Section header="Solarix invoices">
         {!invoices.length ? <View style={{ padding: 16 }}><T variant="body" color="secondary">No subscription invoices yet.</T></View> : invoices.map((item: any) => <Row key={item.id} icon={<IconTile tone="accent" icon={<ReceiptText size={17} color={p.accentText} />} />} title={item.invoiceNumber} subtitle={`${formatDate(item.issueDate || item.billingDate)} · Due ${formatDate(item.dueDate || item.periodEnd)}`} value={formatINR(item.total ?? item.amountDue)} accessory={<Badge text={item.status} />} onPress={item.publicToken ? () => void Linking.openURL(account.invoicePageUrl(item.publicToken)) : undefined} />)}
       </Section>
-      <T variant="footnote" color="secondary" align="center">Billing records are read-only in the mobile app. Contact SolarOS support for plan changes or billing corrections.</T>
+      <T variant="footnote" color="secondary" align="center">Billing records are read-only in the mobile app. Contact Solarix support for plan changes or billing corrections.</T>
     </>}
   </Screen>;
 }

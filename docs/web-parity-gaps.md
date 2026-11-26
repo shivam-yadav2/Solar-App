@@ -26,7 +26,7 @@ Priority: **P0** = broken or wrong now (fix first), **P1** = everyday work missi
 5. **Super Admin → company billing is broken.**
    - The app calls `/saas/billing/:tenantId`, which was removed in the new billing.
    - **Server bug:** an unknown `/api/...` path returns the web page (HTML, status 200) instead of a JSON 404, so the app gets a confusing error. Fix this on the server too.
-6. **The "Subscription Billing" screen shows old data.** It reads the old `/billing` (saas_subscriptions). The new SolarOS GST invoices (`/billing/invoices`), payment status and storage usage do not show.
+6. **The "Subscription Billing" screen shows old data.** It reads the old `/billing` (saas_subscriptions). The new Solarix GST invoices (`/billing/invoices`), payment status and storage usage do not show.
 7. **No handling for maintenance, read-only, locked or archived companies.**
    - When the server returns 503 (maintenance) or 403 (read-only or unpaid), the app only shows the raw error. There is no maintenance page, and no "account is read-only" banner.
    - Write buttons should be hidden in read-only mode.
@@ -72,8 +72,8 @@ Priority: **P0** = broken or wrong now (fix first), **P1** = everyday work missi
 | Audit log | Explorer: filters, facets, CSV export, user security panel | Plain list | Filters/search, export, open a user's sessions |
 | Team | Create/edit, deactivate, reset password, reset 2FA, sessions, sign out everywhere, plan limits | Create/edit | All security actions, limit display |
 | Roles | Full | Mostly the same | — |
-| Settings | Company, invoicing, preferences, **SolarOS billing, recycle bin, privacy requests, security (2FA, sessions)**, company profile | Company view/edit | Recycle bin, privacy requests, 2FA setup, my sessions, SolarOS invoices + storage, download company data, quotation settings |
-| SolarOS support | Raise a ticket, attachments, reply | — | Complete |
+| Settings | Company, invoicing, preferences, **Solarix billing, recycle bin, privacy requests, security (2FA, sessions)**, company profile | Company view/edit | Recycle bin, privacy requests, 2FA setup, my sessions, Solarix invoices + storage, download company data, quotation settings |
+| Solarix support | Raise a ticket, attachments, reply | — | Complete |
 | Help guide | Present | — | Complete |
 | Global search | Customers, projects, invoices, payments, tickets | Super Admin only | For company staff too |
 | Send to customer | Invoice/receipt/warranty/quotation by email or WhatsApp | — | Complete |
@@ -142,6 +142,6 @@ In React Native this means: `react-native-reanimated` (already installed) plus `
 4. **Phase 3 (site work):** the project detail with BOQ, DISCOM, DPR, photos and assets; tickets with assign and photos; offline queue.
 5. **Phase 4 (customer app):** project tracker, receipts, PDFs, privacy, EMI, branding, deep links.
 6. **Phase 5:**
-   - Settings: recycle bin, privacy, 2FA, sessions, SolarOS billing, and support tickets.
+   - Settings: recycle bin, privacy, 2FA, sessions, Solarix billing, and support tickets.
    - Global search, announcements and legal acceptance.
 7. **Phase 6 (Super Admin on the phone):** billing, support inbox, usage, and company renew/read-only.

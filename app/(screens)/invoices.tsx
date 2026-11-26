@@ -14,7 +14,7 @@ export default function InvoicesScreen() {
   const router = useRouter(); const p = useTheme(); const { toast } = useOverlay(); const { user, hasPermission: can } = useAuth();
   const [status, setStatus] = useState('all'); const [type, setType] = useState('All'); const [summary, setSummary] = useState<any>({});
   const list = usePaged<any>(['invoices', 'standalone', status, type], async (page, limit) => { const result: any = await api.getInvoices({ page: String(page), limit: String(limit), status, type }); if (page === 1) setSummary(result.summary || {}); return toPage(result.invoices, result, page); });
-  const exportData = async () => { try { await shareCsv('SolarOS_Invoices', list.items.map((item) => ({ Invoice: item.invoiceNumber, Customer: item.customerName, Project: item.projectName, Date: item.invoiceDate, Type: item.invoiceType, Amount: item.amount, Tax: item.taxAmount, Status: item.status, Due: item.dueDate }))); } catch (e: any) { toast(e.message || 'Export failed', 'error'); } };
+  const exportData = async () => { try { await shareCsv('Solarix_Invoices', list.items.map((item) => ({ Invoice: item.invoiceNumber, Customer: item.customerName, Project: item.projectName, Date: item.invoiceDate, Type: item.invoiceType, Amount: item.amount, Tax: item.taxAmount, Status: item.status, Due: item.dueDate }))); } catch (e: any) { toast(e.message || 'Export failed', 'error'); } };
   return <ListScreen<any>
     title="Invoices" subtitle="GST billing, status and customer documents" back large={false}
     right={can('invoices.create') && user?.role !== 'CUSTOMER' ? <IconButton tinted icon={<Plus size={18} color={p.accentText} />} label="New invoice" onPress={() => router.push('/invoice-form')} /> : undefined}

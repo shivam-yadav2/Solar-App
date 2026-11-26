@@ -112,7 +112,7 @@ export interface TenantSubscription {
   previousSlugs?: string[];
   /** Platform-only notes about this customer. */
   crm?: TenantCrm;
-  /** Discount on the SolarOS fee for this company. */
+  /** Discount on the Solarix fee for this company. */
   discount?: TenantDiscount;
 }
 
@@ -128,7 +128,7 @@ export interface SubscriptionRenewal {
   note?: string;
 }
 
-/** Discount on a company's SolarOS fee (custom price, founder price, coupon). */
+/** Discount on a company's Solarix fee (custom price, founder price, coupon). */
 export interface TenantDiscount {
   type: 'percent' | 'flat';
   /** Percent off, or flat ₹ off per month. */
@@ -139,7 +139,7 @@ export interface TenantDiscount {
   until?: string;
 }
 
-// ---------------------------------------------------------------- platform billing (SolarOS → its customers)
+// ---------------------------------------------------------------- platform billing (Solarix → its customers)
 
 export type BillingInvoiceStatus = 'draft' | 'issued' | 'partially_paid' | 'paid' | 'void';
 
@@ -226,7 +226,7 @@ export interface BillingCoupon {
   active: boolean;
 }
 
-/** SolarOS's own billing identity and rules (platform settings). */
+/** Solarix's own billing identity and rules (platform settings). */
 export interface BillingSettings {
   legalName: string;
   gstin?: string;
@@ -1440,7 +1440,7 @@ export interface SupportTicket {
   createdAt: string;
   updatedAt: string;
   lastReplyAt: string;
-  lastReplyBy: 'company' | 'solaros';
+  lastReplyBy: 'company' | 'solarix';
   messageCount?: number;
 }
 export interface SupportMessage {
@@ -1448,9 +1448,9 @@ export interface SupportMessage {
   ticketId: string;
   authorId: string;
   authorName: string;
-  side: 'company' | 'solaros';
+  side: 'company' | 'solarix';
   body: string;
-  /** SolarOS team notes the company never sees. */
+  /** Solarix team notes the company never sees. */
   internal: boolean;
   createdAt: string;
   attachments?: { fileId: string; name: string; mime: string; size: number }[];

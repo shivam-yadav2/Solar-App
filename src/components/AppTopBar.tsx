@@ -21,13 +21,13 @@ export const AppTopBar: React.FC = () => {
           />
         </View>
 
-        <Text className="ml-2 text-white text-base font-extrabold tracking-tight">SolarOS</Text>
+        <Text className="ml-2 text-white text-base font-extrabold tracking-tight">Solarix</Text>
 
         <View className="flex-1 ml-3 mr-3">
           <View className="flex-row items-center gap-1.5">
             {remoteLogo ? <Image source={{ uri: remoteLogo }} className="w-4 h-4 rounded-md" resizeMode="contain" /> : null}
             <Text className="flex-1 text-slate-100 text-xs font-bold" numberOfLines={1}>
-              {tenant?.name || (user?.role === 'SUPER_ADMIN' ? 'Platform Console' : 'SolarOS Workspace')}
+              {tenant?.name || (user?.role === 'SUPER_ADMIN' ? 'Platform Console' : 'Solarix Workspace')}
             </Text>
           </View>
           <Text className="text-slate-400 text-[11px] mt-0.5" numberOfLines={1}>

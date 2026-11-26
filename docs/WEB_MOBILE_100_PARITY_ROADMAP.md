@@ -1,4 +1,4 @@
-# SolarOS Mobile — 100% Web Parity Roadmap
+# Solarix Mobile — 100% Web Parity Roadmap
 
 Status: Active implementation plan  
 Created: 28 October 2026  
@@ -8,7 +8,7 @@ Design source of truth: `../Human-Interface-Guidelines-main/Human-Interface-Guid
 
 ## Objective
 
-Make the iOS/Android application functionally equivalent to the current SolarOS web application while presenting every workflow as a native, Human Interface Guidelines-aligned mobile experience.
+Make the iOS/Android application functionally equivalent to the current Solarix web application while presenting every workflow as a native, Human Interface Guidelines-aligned mobile experience.
 
 “Equivalent” does not mean copying desktop layouts onto a small screen. It means that every capability, rule, calculation, status transition, permission, and useful action available on the web has an accessible native-mobile path with the same outcome.
 
@@ -311,7 +311,7 @@ without re-opening a feature phase to do it.
 - **CI quality gates** — done:
   `SAAS-Solar/.github/workflows/ci.yml` (typecheck, migrations against a
   throwaway MySQL service, `npm run smoke`, `release:check`, production
-  build) and `SolarOS-Mobile/.github/workflows/ci.yml` (`npm run check`,
+  build) and `Solarix-Mobile/.github/workflows/ci.yml` (`npm run check`,
   Android export) run on every PR and push to `main`.
 
 Exit gate:

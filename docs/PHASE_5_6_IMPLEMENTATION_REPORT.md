@@ -17,8 +17,8 @@ Mobile design reference: `../Human-Interface-Guidelines-main/Human-Interface-Gui
 - Rebuilt the tenant audit explorer with paged server search, severity filters, event/change/security context, and authenticated full CSV export.
 - Rebuilt team and role management with HIG screens, server safety rules, activation/deactivation, role assignment, temporary-password reset, MFA reset and all-device sign-out.
 - Added company identity management for branding, logo, legal entity, GSTIN/PAN, registered address, bank details and document prefixes. Added native GST/invoice defaults and quotation defaults.
-- Rebuilt subscription billing with subscription state, renewal period, usage meters, document storage, plan limits and public SolarOS invoice access.
-- Added recycle-bin restore/permanent purge, staff/customer privacy requests and data export, two-way SolarOS support with attachments, and searchable getting-started workflow guides.
+- Rebuilt subscription billing with subscription state, renewal period, usage meters, document storage, plan limits and public Solarix invoice access.
+- Added recycle-bin restore/permanent purge, staff/customer privacy requests and data export, two-way Solarix support with attachments, and searchable getting-started workflow guides.
 - Added staff and customer navigation entries only where the role/permission contract allows them.
 
 ## Verification completed

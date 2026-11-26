@@ -26,7 +26,7 @@ export const DEFAULT_API_BASE: string =
   (Constants.expoConfig?.extra as { apiBaseUrl?: string } | undefined)?.apiBaseUrl ??
   'http://10.0.2.2:3000/api';
 
-const API_BASE_KEY = 'solaros_api_base';
+const API_BASE_KEY = 'solarix_api_base';
 let apiBase = DEFAULT_API_BASE;
 
 export const getApiBase = () => apiBase;

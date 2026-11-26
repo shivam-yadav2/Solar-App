@@ -30,7 +30,7 @@ const BLOCKING = new Set(['TENANT_EXPIRED', 'TENANT_SUSPENDED', 'TENANT_ARCHIVED
 export function noteResponse(status: number, body: any) {
   const code = body?.code as string | undefined;
   if (status === 503 && code === 'MAINTENANCE') {
-    patchServerState({ maintenance: { message: body?.error || 'SolarOS is being updated.', until: body?.until } });
+    patchServerState({ maintenance: { message: body?.error || 'Solarix is being updated.', until: body?.until } });
     return;
   }
   if (status < 500 && state.maintenance) patchServerState({ maintenance: undefined });

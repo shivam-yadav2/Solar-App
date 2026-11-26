@@ -1,4 +1,4 @@
-# SolarOS Web-to-Mobile Parity Ledger
+# Solarix Web-to-Mobile Parity Ledger
 
 Status: Phase 0 baseline — expand capability rows while each module is implemented  
 Updated: 28 October 2026

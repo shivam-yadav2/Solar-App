@@ -106,7 +106,7 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
     // Native fetch throws on unreachable host — surface something actionable
     // instead of a bare "Network request failed".
     throw new ApiError(
-      timedOut ? 'The server took too long to respond. Check your connection and try again.' : 'SolarOS could not reach the server. Check your connection and try again.',
+      timedOut ? 'The server took too long to respond. Check your connection and try again.' : 'Solarix could not reach the server. Check your connection and try again.',
       0
     );
   } finally {

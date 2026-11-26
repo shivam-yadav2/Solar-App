@@ -1,7 +1,7 @@
 import { Platform, TextStyle, useColorScheme } from 'react-native';
 
 /**
- * SolarOS design tokens — modelled on Apple's Human Interface Guidelines:
+ * Solarix design tokens — modelled on Apple's Human Interface Guidelines:
  * grouped system backgrounds, label hierarchy by opacity, one accent (amber),
  * semantic status colours, an 8-pt spacing grid and the iOS type ramp.
  * Every component reads colours through useTheme() so dark mode is a palette

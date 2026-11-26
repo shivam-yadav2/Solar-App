@@ -4,7 +4,7 @@ import { account, LoginResult } from '../lib/apis/account';
 import { restoreSession, clearSession, setActiveTenantId, setToken, onAuthExpired, getToken } from '../lib/session';
 import { store } from '../lib/storage';
 
-const PLATFORM_TOKEN_KEY = 'solaros_platform_token';
+const PLATFORM_TOKEN_KEY = 'solarix_platform_token';
 import type { User, Customer, Tenant, AuthSession } from '../types';
 import { queryClient } from '../lib/queryClient';
 import { checkAppConfig, loadSavedApiBase } from '../lib/appConfig';

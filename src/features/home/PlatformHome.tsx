@@ -30,11 +30,11 @@ export function PlatformHome() {
   const months = (b.data?.months || []).slice(-6).map((m) => ({ label: new Date(`${m.month}-01T00:00:00`).toLocaleString('en-IN', { month: 'short' }), value: m.mrr }));
 
   return (
-    <Screen title="Platform" subtitle="SolarOS across every company" right={<HeaderActions />} refreshing={a.refreshing} onRefresh={() => { void a.refresh(); void b.refresh(); void s.refresh(); void u.refresh(); }}>
+    <Screen title="Platform" subtitle="Solarix across every company" right={<HeaderActions />} refreshing={a.refreshing} onRefresh={() => { void a.refresh(); void b.refresh(); void s.refresh(); void u.refresh(); }}>
       {a.error ? <ErrorState message={a.error} onRetry={a.refresh} /> : (
         <>
           <HeroCard
-            label={canBilling ? 'Monthly recurring revenue' : 'Companies on SolarOS'}
+            label={canBilling ? 'Monthly recurring revenue' : 'Companies on Solarix'}
             value={canBilling ? (b.data?.mrr ?? a.data?.totalMRR ?? 0) : (a.data?.totalTenants ?? 0)}
             money={canBilling}
             badge={canBilling && b.data ? `ARR ${formatMoneyCompact(b.data.arr)}` : `${a.data?.activeTenants ?? 0} active`}

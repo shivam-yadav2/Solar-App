@@ -1,5 +1,5 @@
 // Copied from SAAS-Solar/src/lib/platformRoles.ts — keep in sync.
-// Platform (SolarOS staff) roles. Every platform login is a SUPER_ADMIN user;
+// Platform (Solarix staff) roles. Every platform login is a SUPER_ADMIN user;
 // this says how much of the platform each one may use. The server enforces
 // it per request (platformRequestAllowed) and the sidebar uses the same table.
 

@@ -1,4 +1,4 @@
-/** Standard reducing-balance EMI shared with the SolarOS web application. */
+/** Standard reducing-balance EMI shared with the Solarix web application. */
 export function monthlyEmi(principal: number, annualRatePercent: number, months: number): number {
   if (principal <= 0 || months <= 0) return 0;
   const rate = annualRatePercent / 12 / 100;

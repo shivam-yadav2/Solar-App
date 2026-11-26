@@ -25,11 +25,11 @@ export function UpdateBlocker() {
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: p.bg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.xl, gap: space.m, zIndex: 100, elevation: 100 }}>
       <IconTile icon={<Download size={30} color={p.accentText} />} size={64} />
-      <T variant="title2" align="center">Update SolarOS</T>
+      <T variant="title2" align="center">Update Solarix</T>
       <T variant="body" color="secondary" align="center">{state.message || 'This version of the app is no longer supported. Install the new version to continue.'}</T>
       <T variant="footnote" color="secondary">Your version: {APP_VERSION}</T>
       <View style={{ alignSelf: 'stretch', gap: space.s, marginTop: space.l }}>
-        {state.url ? <Button title="Download Update" onPress={() => openUrl(state.url)} full /> : <T variant="footnote" color="secondary" align="center">Ask your company admin or SolarOS support for the new app.</T>}
+        {state.url ? <Button title="Download Update" onPress={() => openUrl(state.url)} full /> : <T variant="footnote" color="secondary" align="center">Ask your company admin or Solarix support for the new app.</T>}
         <Button title="Check Again" kind="plain" loading={checking} onPress={async () => { setChecking(true); await checkAppConfig().catch(() => undefined); setChecking(false); }} full />
       </View>
     </View>
@@ -46,7 +46,7 @@ export function UpdateBanner({ withTopInset }: { withTopInset?: boolean }) {
   return (
     <SafeAreaView edges={withTopInset ? ['top'] : []} style={{ backgroundColor: p.surface }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: space.l, gap: space.s, minHeight: 44 }}>
-        <T variant="footnote" style={{ flex: 1 }}>A new version of SolarOS{state.latestVersion ? ` (${state.latestVersion})` : ''} is available.</T>
+        <T variant="footnote" style={{ flex: 1 }}>A new version of Solarix{state.latestVersion ? ` (${state.latestVersion})` : ''} is available.</T>
         {state.url ? <Button title="Update" size="s" kind="tinted" onPress={() => openUrl(state.url)} /> : null}
         <IconButton icon={<X size={16} color={p.secondary} />} label="Later" onPress={() => setDismissed(true)} size={44} />
       </View>

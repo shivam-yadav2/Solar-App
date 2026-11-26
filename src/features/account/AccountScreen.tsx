@@ -20,7 +20,7 @@ export function AccountScreen({ tab = false }: { tab?: boolean }) {
   const sec = useApi(['security', 'me'], account.security);
   const [sheet, setSheet] = useState<null | 'password' | 'mfa-on' | 'mfa-off' | 'codes' | 'privacy'>(null);
   const isCustomer = user?.role === 'CUSTOMER';
-  const roleLabel = user?.role === 'SUPER_ADMIN' ? `SolarOS ${((user as any).platformRole || 'owner').replace(/^./, (c: string) => c.toUpperCase())}` : isCustomer ? 'Customer' : (user as any)?.roleName || 'Staff';
+  const roleLabel = user?.role === 'SUPER_ADMIN' ? `Solarix ${((user as any).platformRole || 'owner').replace(/^./, (c: string) => c.toUpperCase())}` : isCustomer ? 'Customer' : (user as any)?.roleName || 'Staff';
 
   const signOut = () => {
     const go = () => { haptic.warning(); void logout(); };
@@ -154,7 +154,7 @@ function MfaOnSheet({ visible, onClose }: { visible: boolean; onClose: () => voi
           <><T variant="subhead" color="secondary">Each code works once if you lose your phone. They won't be shown again.</T><BackupList codes={codes} /></>
         ) : (
           <>
-            <T variant="subhead" color="secondary">Add SolarOS to an authenticator app (Google or Microsoft Authenticator), then enter the 6-digit code it shows.</T>
+            <T variant="subhead" color="secondary">Add Solarix to an authenticator app (Google or Microsoft Authenticator), then enter the 6-digit code it shows.</T>
             <View style={{ alignItems: 'center', gap: space.s }}>
               <T variant="headline" num selectable style={{ letterSpacing: 2 }}>{setup ? setup.secret.replace(/(.{4})/g, '$1 ').trim() : '…'}</T>
               <View style={{ flexDirection: 'row', gap: space.s }}>

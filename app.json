@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "SolarOS",
+    "name": "Solarix",
     "slug": "solaros-mobile",
     "scheme": "solaros",
     "version": "1.2.0",
@@ -64,14 +64,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "SolarOS uses your photos to attach site pictures, receipts and documents.",
-          "cameraPermission": "SolarOS uses the camera to take site photos, receipts and documents."
+          "photosPermission": "Solarix uses your photos to attach site pictures, receipts and documents.",
+          "cameraPermission": "Solarix uses the camera to take site photos, receipts and documents."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "SolarOS records where you punch in and where site reports are made."
+          "locationWhenInUsePermission": "Solarix records where you punch in and where site reports are made."
         }
       ],
       "@react-native-community/datetimepicker"

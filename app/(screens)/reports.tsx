@@ -57,12 +57,12 @@ export default function ReportsScreen() {
     setExporting(true);
     try {
       const rows = items.map((item: any) => flattenRow(item));
-      await shareCsv(`SolarOS_${definitions[kind].label}_${startDate}_to_${endDate}`, rows);
+      await shareCsv(`Solarix_${definitions[kind].label}_${startDate}_to_${endDate}`, rows);
     } catch (e: any) { Alert.alert('Export failed', e.message); } finally { setExporting(false); }
   };
   const exportPdf = async () => {
     setExporting(true);
-    try { await sharePdf(reportHtml(data, definitions[kind].label, startDate, endDate), `SolarOS ${definitions[kind].label} report`); }
+    try { await sharePdf(reportHtml(data, definitions[kind].label, startDate, endDate), `Solarix ${definitions[kind].label} report`); }
     catch (e: any) { Alert.alert('PDF failed', e.message); } finally { setExporting(false); }
   };
   return <Screen title="Reports & export" subtitle="Accountant-ready operational and financial registers" back refreshing={loading} onRefresh={load}>
@@ -120,5 +120,5 @@ function reportHtml(data: any, label: string, from: string, to: string) {
   const rows = (Array.isArray(data?.items) ? data.items : []).map((item: any) => flattenRow(item));
   const columns = [...new Set<string>(rows.flatMap((row: Record<string, unknown>) => Object.keys(row)))].slice(0, 10);
   const table = rows.length ? `<table><thead><tr>${columns.map((x) => `<th>${htmlEscape(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((row: Record<string, unknown>) => `<tr>${columns.map((x) => `<td>${htmlEscape(row[x])}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p>No records in this period.</p>';
-  return `<!doctype html><html><head><meta charset="utf-8"><style>@page{size:A4 landscape;margin:18mm}body{font:11px Arial;color:#172033}h1{font-size:22px;margin:0 0 4px}p{color:#64748b}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #dbe2ea;padding:6px;text-align:left;vertical-align:top;word-break:break-word}th{background:#f1f5f9}footer{margin-top:18px;color:#64748b}</style></head><body><h1>SolarOS ${htmlEscape(label)} report</h1><p>${htmlEscape(from)} to ${htmlEscape(to)} · ${rows.length} records</p>${table}<footer>Generated from tenant-scoped SolarOS data.</footer></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>@page{size:A4 landscape;margin:18mm}body{font:11px Arial;color:#172033}h1{font-size:22px;margin:0 0 4px}p{color:#64748b}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border:1px solid #dbe2ea;padding:6px;text-align:left;vertical-align:top;word-break:break-word}th{background:#f1f5f9}footer{margin-top:18px;color:#64748b}</style></head><body><h1>Solarix ${htmlEscape(label)} report</h1><p>${htmlEscape(from)} to ${htmlEscape(to)} · ${rows.length} records</p>${table}<footer>Generated from tenant-scoped Solarix data.</footer></body></html>`;
 }

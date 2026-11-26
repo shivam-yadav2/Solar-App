@@ -69,7 +69,7 @@ function CredentialsStep() {
 
   return (
     <Animated.View entering={FadeInDown.springify().damping(18)} exiting={FadeOutUp.duration(160)}>
-      <Brand title="Sign in to SolarOS" subtitle="Your solar business — projects, payments and customers — in your pocket." />
+      <Brand title="Sign in to Solarix" subtitle="Your solar business — projects, payments and customers — in your pocket." />
       <Section>
         <TextField label="Email, username or mobile" value={id} onChange={setId} kind="email" placeholder="you@company.com" />
         <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
@@ -167,7 +167,7 @@ function MfaStep() {
       </View>
 
       {isSetup ? (
-        <Section header="1 · Add SolarOS to your authenticator" footer="Tap “Open authenticator”, or copy the key and paste it into the app as a new account.">
+        <Section header="1 · Add Solarix to your authenticator" footer="Tap “Open authenticator”, or copy the key and paste it into the app as a new account.">
           <View style={{ padding: space.l, gap: space.m }}>
             <T variant="headline" num selectable style={{ letterSpacing: 2, textAlign: 'center' }}>{setup ? setup.secret.replace(/(.{4})/g, '$1 ').trim() : '…'}</T>
             <View style={{ flexDirection: 'row', gap: space.s }}>

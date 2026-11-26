@@ -55,9 +55,9 @@ export default function PayrollScreen() {
   } }] });
   const exportData = async () => {
     try {
-      if (mode === 'payroll') await shareCsv('SolarOS_Payroll', payroll.items.map((item) => ({ Voucher: item.customId, Employee: item.employeeName, Month: item.month, Gross: item.grossSalary, Deductions: item.totalDeductions, Net: item.netSalary, Status: item.status })));
-      else if (mode === 'employees') await shareCsv('SolarOS_Employees', employees.items.map((item) => ({ ID: item.customId, Employee: item.name, Role: item.role, Department: item.department, BaseSalary: item.baseSalary, Status: item.status })));
-      else await shareCsv('SolarOS_Salary_Advances', advances.items.map((item) => ({ ID: item.customId, Employee: item.employeeName, Amount: item.amount, RecoveryMonth: item.recoveryMonth, Recovered: item.isRecovered ? 'Yes' : 'No' })));
+      if (mode === 'payroll') await shareCsv('Solarix_Payroll', payroll.items.map((item) => ({ Voucher: item.customId, Employee: item.employeeName, Month: item.month, Gross: item.grossSalary, Deductions: item.totalDeductions, Net: item.netSalary, Status: item.status })));
+      else if (mode === 'employees') await shareCsv('Solarix_Employees', employees.items.map((item) => ({ ID: item.customId, Employee: item.name, Role: item.role, Department: item.department, BaseSalary: item.baseSalary, Status: item.status })));
+      else await shareCsv('Solarix_Salary_Advances', advances.items.map((item) => ({ ID: item.customId, Employee: item.employeeName, Amount: item.amount, RecoveryMonth: item.recoveryMonth, Recovered: item.isRecovered ? 'Yes' : 'No' })));
     } catch (e: any) { toast(e.message || 'Export failed', 'error'); }
   };
   const add = () => router.push(mode === 'payroll' ? '/payroll-record-form' : mode === 'employees' ? '/employee-form' : '/salary-advance-form');

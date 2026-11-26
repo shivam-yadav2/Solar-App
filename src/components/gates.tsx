@@ -34,14 +34,14 @@ const FullPage: React.FC<{ icon: React.ReactNode; title: string; message: string
   );
 };
 
-/** SolarOS is being updated (platform admins keep working and never see this). */
+/** Solarix is being updated (platform admins keep working and never see this). */
 export function MaintenanceScreen({ onRetry }: { onRetry: () => Promise<unknown> }) {
   const p = useTheme();
   const s = useServerState();
   const [busy, setBusy] = useState(false);
   const until = s.maintenance?.until ? new Date(s.maintenance.until).toLocaleString('en-IN', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' }) : null;
   return (
-    <FullPage icon={<Construction size={36} color={p.accentText} />} title="We'll be right back" message={`${s.maintenance?.message || 'SolarOS is being updated.'}${until ? `\n\nExpected back by ${until}.` : ''}`}>
+    <FullPage icon={<Construction size={36} color={p.accentText} />} title="We'll be right back" message={`${s.maintenance?.message || 'Solarix is being updated.'}${until ? `\n\nExpected back by ${until}.` : ''}`}>
       <Button title="Check again" loading={busy} onPress={async () => { setBusy(true); patchServerState({ maintenance: undefined }); await onRetry().catch(() => undefined); setBusy(false); }} full />
     </FullPage>
   );
@@ -55,7 +55,7 @@ export function BlockedScreen() {
   const title = { TENANT_EXPIRED: 'Subscription ended', TENANT_SUSPENDED: 'Account paused', TENANT_ARCHIVED: 'Account closed', DEMO_EXPIRED: 'Demo has ended' }[s.blocked?.code || ''] || 'Account unavailable';
   return (
     <FullPage icon={<Lock size={34} color={p.accentText} />} title={title} message={s.blocked?.message || ''}>
-      {user?.role === 'ADMIN' ? <Button title="Contact SolarOS" kind="tinted" onPress={() => Linking.openURL('mailto:hello@voidlayer.in?subject=SolarOS%20account')} full /> : null}
+      {user?.role === 'ADMIN' ? <Button title="Contact Solarix" kind="tinted" onPress={() => Linking.openURL('mailto:hello@voidlayer.in?subject=Solarix%20account')} full /> : null}
       <Button title="Sign out" kind="gray" onPress={() => { patchServerState({ blocked: undefined }); void logout(); }} full />
     </FullPage>
   );
@@ -157,7 +157,7 @@ export function LegalSheet() {
   );
 }
 
-const DISMISSED = 'solaros_dismissed_announcements';
+const DISMISSED = 'solarix_dismissed_announcements';
 
 /** Banners from Super Admin → Announcements, plus the company's read-only / grace notice. */
 export function WorkspaceNotices() {
@@ -173,10 +173,10 @@ export function WorkspaceNotices() {
   const notices: { id: string; tone: 'orange' | 'red' | 'blue' | 'green'; title: string; message: string; link?: { url: string; label: string }; closable: boolean }[] = [];
   if (user?.role === 'ADMIN' && life) {
     if (life.state === 'read_only' || s.readOnly) notices.push({ id: 'ro', tone: 'red', title: 'Read-only', message: s.readOnly || 'Renewal is overdue. You can view everything but not add or change records until the payment is made.', closable: false });
-    else if (life.state === 'grace') notices.push({ id: 'grace', tone: 'orange', title: 'Renewal overdue', message: `Your SolarOS plan was due ${life.overdueDays} day${life.overdueDays === 1 ? '' : 's'} ago. It becomes read-only in ${life.daysToNextStep} days.`, closable: false });
+    else if (life.state === 'grace') notices.push({ id: 'grace', tone: 'orange', title: 'Renewal overdue', message: `Your Solarix plan was due ${life.overdueDays} day${life.overdueDays === 1 ? '' : 's'} ago. It becomes read-only in ${life.daysToNextStep} days.`, closable: false });
   }
   if (upd.available && !upd.required && !dismissed.includes(`update-${upd.latestVersion}`)) {
-    notices.push({ id: `update-${upd.latestVersion}`, tone: 'blue', title: 'New version available', message: `SolarOS ${upd.latestVersion || ''} is ready to install.`.replace('  ', ' '), link: upd.url ? { url: upd.url, label: 'Download update' } : undefined, closable: true });
+    notices.push({ id: `update-${upd.latestVersion}`, tone: 'blue', title: 'New version available', message: `Solarix ${upd.latestVersion || ''} is ready to install.`.replace('  ', ' '), link: upd.url ? { url: upd.url, label: 'Download update' } : undefined, closable: true });
   }
   for (const a of ann.data?.announcements || []) {
     if (!dismissed.includes(a.id)) notices.push({ id: a.id, tone: a.tone === 'warning' ? 'orange' : a.tone === 'success' ? 'green' : 'blue', title: a.title, message: a.message, link: a.linkUrl ? { url: a.linkUrl, label: a.linkLabel || 'Learn more' } : undefined, closable: true });

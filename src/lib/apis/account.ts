@@ -5,7 +5,7 @@ import type { Announcement, AuthSession, BillingInvoice, SupportMessage, Support
 import type { PlatformRole } from '../platformRoles';
 
 // Sign-in steps, password, two-factor, sessions, legal, announcements,
-// SolarOS billing, recycle bin, privacy requests and SolarOS support.
+// Solarix billing, recycle bin, privacy requests and Solarix support.
 
 export type LoginResult =
   | (AuthSession & { mfaRequired?: false; forcePasswordChange?: boolean; passwordExpired?: boolean; backupCodes?: string[] })
