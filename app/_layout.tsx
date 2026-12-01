@@ -55,7 +55,7 @@ function AuthGate() {
   }, [isAuthenticated, isLoading, segments, router]);
 
   // Tapping a push notification opens the notifications screen.
-  useEffect(() => onNotificationTap(() => { if (isAuthenticated) router.push('/notifications'); }), [isAuthenticated, router]);
+  useEffect(() => onNotificationTap((path) => { if (isAuthenticated) router.push(path as any); }), [isAuthenticated, router]);
 
   // The navigator is always mounted: expo-router hides the native launch
   // screen only once navigation is ready, so rendering anything else first

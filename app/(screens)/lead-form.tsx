@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Alert, Platform, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { api } from '../../src/lib/api';
+import { crm } from '../../src/lib/apis/crm';
+import { useCanOpen } from '../../src/lib/access';
 import { LEAD_SOURCES, LEAD_STAGES } from '../../src/lib/constants';
 import { Button, ErrorState, FormSection, ListSkeleton, Screen, SelectField, space, T, TextField, haptic, num, useOverlay } from '../../src/ds';
 import type { LeadSource, LeadStatus } from '../../src/types';
@@ -15,6 +17,7 @@ export default function LeadForm() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { toast } = useOverlay();
+  const canOpen = useCanOpen();
   const editing = !!id;
   const [f, setF] = useState(blank);
   const [loading, setLoading] = useState(editing);
@@ -42,7 +45,19 @@ export default function LeadForm() {
       const body: any = { ...f, prospectName: f.prospectName.trim(), phone: f.phone.replace(/\D/g, '').slice(-10), email: f.email.trim() || undefined,
         monthlyElectricityBill: num(f.monthlyElectricityBill) || undefined, sanctionedLoadKw: num(f.sanctionedLoadKw) || undefined, proposedCapacityKw: num(f.proposedCapacityKw) || kw || undefined };
       if (editing) { await api.updateLead(id!, body); toast('Saved'); router.back(); }
-      else { const r = await api.createLead(body); toast('Lead added'); router.replace({ pathname: '/lead/[id]', params: { id: r.lead.id } }); }
+      else if (canOpen('crm')) {
+        // CRM Pro: lands in the first stage, auto-assigned, and asks before adding a second lead with the same number.
+        const create = (force: boolean) => crm.createLead({ ...body, force, status: undefined, lostReason: undefined });
+        const r = await create(false).catch(async (err: any) => {
+          if (err.code !== 'POSSIBLE_DUPLICATE') throw err;
+          const ok = Platform.OS === 'web' ? true : await new Promise<boolean>((res) => Alert.alert('Already a lead?', err.message, [{ text: 'Cancel', style: 'cancel', onPress: () => res(false) }, { text: 'Add anyway', onPress: () => res(true) }]));
+          if (!ok) return null;
+          return create(true);
+        });
+        if (!r) return;
+        toast('Lead added');
+        router.replace({ pathname: '/crm-lead/[id]', params: { id: r.lead.id } });
+      } else { const r = await api.createLead(body); toast('Lead added'); router.replace({ pathname: '/lead/[id]', params: { id: r.lead.id } }); }
     } catch (err: any) { toast(err.message, 'error'); } finally { setSaving(false); }
   };
 

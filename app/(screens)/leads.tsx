@@ -4,6 +4,7 @@ import { MessageCircle, Phone, Plus, Target } from 'lucide-react-native';
 import { api } from '../../src/lib/api';
 import { usePaged, toPage } from '../../src/lib/query';
 import { useAuth } from '../../src/context/AuthContext';
+import { useCanOpen } from '../../src/lib/access';
 import { formatINR, timeAgo } from '../../src/lib/formatters';
 import { Avatar, Badge, Chips, EmptyState, ErrorState, GroupedItem, IconButton, ListScreen, ListSkeleton, Row, SearchBar, useOverlay, useTheme } from '../../src/ds';
 import { LoadMoreFooter, callNumber, openWhatsApp } from '../../src/components/kit';
@@ -15,6 +16,7 @@ export default function LeadsScreen() {
   const p = useTheme();
   const { hasPermission: can } = useAuth();
   const { actions } = useOverlay();
+  const crmOn = useCanOpen()('crm');
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('all');
@@ -43,7 +45,7 @@ export default function LeadsScreen() {
           <Row icon={<Avatar name={x.prospectName} />} title={x.prospectName}
             subtitle={[x.city, x.proposedCapacityKw ? `${x.proposedCapacityKw} kW` : null, x.monthlyElectricityBill ? `bill ${formatINR(x.monthlyElectricityBill)}` : null, x.leadSource, timeAgo(x.updatedAt)].filter(Boolean).join(' · ')}
             accessory={<Badge text={x.status} />}
-            onPress={() => router.push({ pathname: '/lead/[id]', params: { id: x.id } })}
+            onPress={() => router.push(crmOn ? { pathname: '/crm-lead/[id]', params: { id: x.id } } : { pathname: '/lead/[id]', params: { id: x.id } })}
             onLongPress={() => actions({ title: x.prospectName, items: [
               { label: 'Call', icon: <Phone size={20} color={p.accentText} />, onPress: () => callNumber(x.phone) },
               { label: 'WhatsApp', icon: <MessageCircle size={20} color={p.green} />, onPress: () => openWhatsApp(x.phone) },

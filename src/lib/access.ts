@@ -7,6 +7,7 @@ interface PageRule { anyOf?: string[]; module?: keyof TenantModules; explicitMod
 
 export const PAGE_RULES: Record<string, PageRule> = {
   leads: { anyOf: ['leads.view'], module: 'leadsCrm' },
+  crm: { anyOf: ['crm.view'], module: 'crmPro', explicitModule: true },
   quotations: { anyOf: ['quotations.view'], module: 'quotations', explicitModule: true },
   customers: { anyOf: ['customers.view'], module: 'customerManagement' },
   projects: { anyOf: ['projects.view'], module: 'solarProjects' },

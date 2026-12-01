@@ -70,7 +70,8 @@ export default function MoreTab() {
     ] },
   ] : [
     { title: 'Sales', items: [
-      canOpen('leads') && { label: 'Leads & follow-ups', icon: Target, tone: 'purple', path: '/leads' },
+      canOpen('crm') && { label: 'CRM', icon: Target, tone: 'purple', path: '/crm', subtitle: 'Pipeline, my day and follow-ups' },
+      !canOpen('crm') && canOpen('leads') && { label: 'Leads & follow-ups', icon: Target, tone: 'purple', path: '/leads' },
       canOpen('quotations') && { label: 'Quotations', icon: FileText, tone: 'blue', path: '/quotations' },
     ] },
     { title: 'Operations', items: [

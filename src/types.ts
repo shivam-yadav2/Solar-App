@@ -70,6 +70,8 @@ export interface TenantModules {
   quotations?: boolean;
   /** Pre-sales leads & follow-ups. On unless switched off. */
   leadsCrm?: boolean;
+  /** CRM Pro: pipeline, tasks, lead capture. Off unless enabled. */
+  crmPro?: boolean;
   /** Stock, project BoQ and equipment serials. On unless switched off. */
   inventory?: boolean;
   /** Attendance and daily progress reports. On unless switched off. */
@@ -983,7 +985,7 @@ export interface SalaryAdvance {
 // -------------------------------------------------------------
 
 export type LeadStatus = 'New' | 'Contacted' | 'Site Survey Scheduled' | 'Proposal Sent' | 'Negotiation' | 'Won' | 'Lost' | 'Disqualified';
-export type LeadSource = 'Meta Ads' | 'Google Ads' | 'Website' | 'Referral' | 'Field Outreach' | 'Channel Partner' | 'Other';
+export type LeadSource = 'Meta Ads' | 'Google Ads' | 'Website' | 'Referral' | 'Field Outreach' | 'Channel Partner' | 'IndiaMART' | 'JustDial' | 'WhatsApp' | 'Walk-in' | 'Other';
 
 export interface Lead {
   id: string;
@@ -1006,6 +1008,19 @@ export interface Lead {
   notes?: string;
   createdAt: string;
   updatedAt: string;
+  // CRM Pro
+  pipelineId?: string;
+  stageId?: string;
+  stageEnteredAt?: string;
+  dealValue?: number;
+  expectedCloseDate?: string;
+  lastActivityAt?: string;
+  score?: number;
+  tags?: string[];
+  sourceDetail?: string;
+  customerId?: string;
+  whatsappConsent?: boolean;
+  optedOutAt?: string;
 }
 
 export type InteractionType = 'Call' | 'WhatsApp' | 'Site Visit' | 'Meeting' | 'Email' | 'Note';
@@ -1019,6 +1034,119 @@ export interface LeadFollowUp {
   summary: string;
   nextFollowUpDate?: string;
   createdAt: string;
+}
+
+// ---------------------------------------------------------------- CRM Pro
+
+export type CrmStageKind = 'open' | 'won' | 'lost';
+
+export interface CrmStage {
+  id: string;
+  pipelineId: string;
+  name: string;
+  sort: number;
+  kind: CrmStageKind;
+  /** 0–100, used for the forecast. */
+  winProbability: number;
+  /** A deal with no activity for longer than this is flagged as going cold (0 = never). */
+  rotDays: number;
+  /** The basic lead status this stage counts as, so older screens and the app stay right. */
+  mapsToStatus: LeadStatus;
+}
+
+export interface CrmPipeline {
+  id: string;
+  tenantId: string;
+  name: string;
+  isDefault: boolean;
+  sort: number;
+  stages: CrmStage[];
+}
+
+export type CrmTaskType = 'Call' | 'Site Visit' | 'Meeting' | 'WhatsApp' | 'Email' | 'Other';
+export type CrmTaskStatus = 'Open' | 'Done' | 'Cancelled';
+
+export interface CrmTask {
+  id: string;
+  tenantId: string;
+  leadId?: string;
+  customerId?: string;
+  title: string;
+  type: CrmTaskType;
+  dueAt: string;
+  assignedTo?: string;
+  status: CrmTaskStatus;
+  completedAt?: string;
+  outcome?: string;
+  notes?: string;
+  createdBy?: string;
+  source: 'manual' | 'automation' | 'capture';
+  createdAt: string;
+  /** Joined for lists. */
+  leadName?: string;
+  leadCustomId?: string;
+  leadPhone?: string;
+  assigneeName?: string;
+}
+
+export type CrmAssignMethod = 'round_robin' | 'by_area' | 'by_source';
+
+export interface CrmAssignmentRule {
+  id: string;
+  tenantId: string;
+  name: string;
+  method: CrmAssignMethod;
+  /** Staff user ids who receive leads from this rule (round robin among them). */
+  members: string[];
+  /** by_area: cities / pincodes (prefix match); by_source: lead sources. Empty = every lead. */
+  match: string[];
+  active: boolean;
+  sort: number;
+}
+
+export interface CrmLeadForm {
+  id: string;
+  tenantId: string;
+  name: string;
+  publishableKey: string;
+  allowedOrigins: string[];
+  defaultSource: LeadSource;
+  pipelineId?: string;
+  active: boolean;
+  submissions: number;
+  createdAt: string;
+}
+
+export type CrmIntegrationKind = 'meta_leads' | 'indiamart' | 'justdial';
+
+export interface CrmIntegration {
+  kind: CrmIntegrationKind;
+  active: boolean;
+  /** Non-secret settings (page id, form names…). Secrets are never sent back, only a hint. */
+  config: Record<string, string>;
+  secretHint?: string;
+  webhookUrl?: string;
+  lastSyncAt?: string;
+  lastError?: string;
+  leadsReceived: number;
+}
+
+export type CrmTimelineKind = 'created' | 'follow_up' | 'task' | 'task_done' | 'stage' | 'quotation' | 'capture' | 'assigned' | 'note';
+
+export interface CrmTimelineItem {
+  id: string;
+  kind: CrmTimelineKind;
+  at: string;
+  title: string;
+  detail?: string;
+  by?: string;
+}
+
+export interface CrmBoardColumn {
+  stage: CrmStage;
+  leads: (Lead & { ownerName?: string; rotting?: boolean; openTasks?: number; nextTaskAt?: string })[];
+  count: number;
+  value: number;
 }
 
 export type QuotationStatus = 'Draft' | 'Sent' | 'Viewed' | 'Accepted' | 'Rejected' | 'Expired';

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Copy, Ellipsis, Pencil, Target, Trash2, UserRound, Zap, Check } from 'lucide-react-native';
 import { api } from '../../../src/lib/api';
 import { ops } from '../../../src/lib/apis/ops';
+import { useCanOpen } from '../../../src/lib/access';
 import { useApi } from '../../../src/lib/query';
 import { useAuth } from '../../../src/context/AuthContext';
 import { quotationHtml } from '../../../src/lib/docs';
@@ -18,6 +19,7 @@ const STATUSES: QuotationStatus[] = ['Draft', 'Sent', 'Viewed', 'Accepted', 'Rej
 export default function QuotationDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const canOpenPage = useCanOpen();
   const p = useTheme();
   const { tenant, hasPermission: can } = useAuth();
   const { actions, toast } = useOverlay();
@@ -67,7 +69,7 @@ export default function QuotationDetail() {
 
           <Section header="For">
             <Row icon={<IconTile icon={<UserRound size={17} color={p.blue} />} tone="blue" />} title={x.recipientName || '—'} subtitle={[x.recipientPhone, x.recipientAddress].filter(Boolean).join(' · ')} numberOfLines={2} />
-            {x.leadId ? <Row icon={<IconTile icon={<Target size={17} color={p.purple} />} tone="purple" />} title="Open lead" action onPress={() => router.push({ pathname: '/lead/[id]', params: { id: x.leadId! } })} /> : null}
+            {x.leadId ? <Row icon={<IconTile icon={<Target size={17} color={p.purple} />} tone="purple" />} title="Open lead" action onPress={() => router.push(canOpenPage('crm') ? { pathname: '/crm-lead/[id]', params: { id: x.leadId! } } : { pathname: '/lead/[id]', params: { id: x.leadId! } })} /> : null}
             {x.customerId ? <Row icon={<IconTile icon={<UserRound size={17} color={p.teal} />} tone="teal" />} title="Open customer" action onPress={() => router.push({ pathname: '/customer/[id]', params: { id: x.customerId! } })} /> : null}
             {x.projectId ? <Row icon={<IconTile icon={<Zap size={17} color={p.orange} />} tone="orange" />} title="Open project" action onPress={() => router.push({ pathname: '/project/[id]', params: { id: x.projectId! } })} /> : null}
           </Section>

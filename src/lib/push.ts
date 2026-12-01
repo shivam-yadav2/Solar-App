@@ -54,10 +54,20 @@ export async function registerForPush(save: (token: string, info: { platform: st
   }
 }
 
-/** Tapping a notification opens the notifications screen. */
-export function onNotificationTap(open: () => void): () => void {
+/** Tapping a notification opens what it is about (a CRM lead, My day), else the notifications screen. */
+export function onNotificationTap(open: (path: string) => void): () => void {
   const sub = Notifications.addNotificationResponseReceivedListener((response) => {
-    if (response.actionIdentifier === Notifications.DEFAULT_ACTION_IDENTIFIER) open();
+    if (response.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
+    const link = String((response.notification.request.content.data as Record<string, unknown> | undefined)?.link || '');
+    open(appPathFor(link));
   });
   return () => sub.remove();
+}
+
+/** Web links in notifications (e.g. /crm?lead=ID) → the matching app screen. */
+export function appPathFor(link: string): string {
+  const lead = /^\/crm(?:\/|\?lead=)([A-Za-z0-9_-]+)/.exec(link)?.[1];
+  if (lead) return `/crm-lead/${lead}`;
+  if (link.startsWith('/crm')) return link.includes('view=tasks') ? '/crm?tab=day' : '/crm';
+  return '/notifications';
 }
